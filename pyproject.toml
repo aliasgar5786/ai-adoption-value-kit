@@ -1,0 +1,8 @@
+[project]
+name = "adoptkit"
+version = "0.1.0"
+description = "Adoption health score and Adoption Value Reviews for an enterprise AI product (synthetic data)"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+[tool.setuptools]
+packages = ["adoptkit"]

@@ -1,0 +1,17 @@
+# Adoption health score: weights and thresholds, set before looking at renewal outcomes.
+# Owned by Customer Success Ops; a weight change is a reviewed change.
+window_weeks: 4                 # recent window for breadth and depth
+weights:
+  breadth: 20                   # share of seats active
+  depth: 25                     # AI actions per active user
+  progression: 30               # use cases in sustained use; advanced ones (agent_workflow, analytics) count double
+  trend: 15                     # last 6 weeks vs the 6 before
+  sponsor: 10                   # executive sponsor seen in the last 8 weeks
+ticket_penalty_per_week: 2      # points off per support ticket per week, recent window
+sustained_actions_per_wau: 0.5  # a use case is "in use" when weekly actions >= this x WAU for 3 of the last 4 weeks
+advanced_use_cases: [agent_workflow, analytics]
+depth_full_marks: 12            # actions per active user per week that earns full depth points
+stages:                          # first match wins
+  - {name: "At risk", max_score: 40}
+  - {name: "Adopting", max_score: 65}
+  - {name: "Expanding", max_score: 100}
